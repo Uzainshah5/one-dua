@@ -72,8 +72,20 @@ const BigCard: React.FC<{ dua: Dua; searchQuery?: string }> = ({ dua, searchQuer
                     />
                 ) : null}
                 <View style={styles.bottomRow}>
-                    <HighlightText text={dua.category} highlight={searchQuery} style={[styles.text, { color: colors.DARK }]} />
-                    <Text style={[styles.text, { color: colors.DARK }]}>{dua.ref}</Text>
+                    <HighlightText 
+                        text={dua.category} 
+                        highlight={searchQuery} 
+                        style={[styles.text, { color: colors.DARK }]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                    />
+                    <Text 
+                        style={[styles.text, { color: colors.DARK }]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                    >
+                        {dua.ref}
+                    </Text>
                 </View>
             </View>
         </TouchableOpacity>
@@ -106,6 +118,7 @@ const styles = StyleSheet.create({
     },
     text: {
         fontSize: FontSize.SMALL,
+        flexShrink: 1,            
     },
     topRow: {
         flexDirection: 'row',
@@ -115,5 +128,6 @@ const styles = StyleSheet.create({
     bottomRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
+        gap: SpacingW.s1,           
     },
 });

@@ -13,11 +13,21 @@ type HighlightTextProps = {
     text: string;
     highlight?: string;
     style?: StyleProp<TextStyle>;
+    numberOfLines?: number;
+    adjustsFontSizeToFit?: boolean;
 };
 
-const HighlightText: React.FC<HighlightTextProps> = ({ text, highlight, style }) => {
+const HighlightText: React.FC<HighlightTextProps> = ({ text, highlight, style, numberOfLines, adjustsFontSizeToFit }) => {
     if (!highlight || !highlight.trim()) {
-        return <Text style={style}>{text}</Text>;
+        return (
+            <Text 
+                style={style} 
+                numberOfLines={numberOfLines}
+                adjustsFontSizeToFit={adjustsFontSizeToFit}
+            >
+                {text}
+            </Text>
+        );
     }
 
     const lowerText = text.toLowerCase();
@@ -40,11 +50,23 @@ const HighlightText: React.FC<HighlightTextProps> = ({ text, highlight, style })
     }
 
     if (parts.length === 0) {
-        return <Text style={style}>{text}</Text>;
+        return (
+            <Text 
+                style={style}
+                numberOfLines={numberOfLines}
+                adjustsFontSizeToFit={adjustsFontSizeToFit}
+            >
+                {text}
+            </Text>
+        );
     }
 
     return (
-        <Text style={style}>
+        <Text 
+            style={style}
+            numberOfLines={numberOfLines}
+            adjustsFontSizeToFit={adjustsFontSizeToFit}
+        >
             {parts.map((part, i) =>
                 part.match ? (
                     <Text key={i} style={{ backgroundColor: Colors.LIGHT + '40', fontWeight: 'bold' }}>{part.text}</Text>
