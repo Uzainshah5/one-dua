@@ -15,29 +15,32 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true,
+       "supportsTablet": true,
       "bundleIdentifier": "dev.afaan.onedua",
-      "buildNumber": "2"
+      "buildNumber": "2",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#092327"
       },
-      "package": "dev.afaan.onedua",
+      "package": "com.uzainshah.onedua",
       "versionCode": 2
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "extra": {
-      "eas": {
-        "projectId": "22e09e18-808c-40a5-9b0f-54969088ee2f"
-      }
-    },
-    "owner": "afaan",
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "owner": "eonyx",
+    "extra": {
+      "eas": {
+        "projectId": "553e3dd6-3bf3-4fdc-b5ec-0c807ab97815"
+      }
+    }
   }
 }
